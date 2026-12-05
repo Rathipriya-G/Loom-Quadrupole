@@ -1,26 +1,28 @@
 # G1464: Loom Quadrupole
 
-**The Ion Weaver** is a single-screen 2D HTML5 Canvas physics puzzle set in atmospheric tapestry-weaving lofts.
+**The Ion Weaver** is a two-level HTML5 Canvas physics puzzle set in atmospheric tapestry-weaving lofts.
 
-## Play
+## Play online
+Open the [live game](https://rathipriya-g.github.io/Loom-Quadrupole/). No installation or build step is required.
 
-No build step or dependencies are required.
-
-1. Download or clone this repository.
-2. Open the folder in VS Code.
-3. Start a local server from the project folder:
-   `python -m http.server 8000`
-4. Visit **http://localhost:8000** in your browser.
-
-You can also use the VS Code Live Server extension and open `index.html`.
-
-## Levels
+## Before you start
+The game shows an instruction briefing before each level. Read it, then press **START LEVEL 1**. You can also press **Enter**.
 
 ### Level 1 — Calibration Chamber
-A two-node introductory stage. Learn to alternate the four-pole field and guide eight drifting ions through the winding tube. Three lost ions cause a field collapse.
+- Select the quadrupole node closest to the bend (click its ring or use **A / D**).
+- Press **Space** or click **ALTERNATE FIELD** to reverse the four pole charges.
+- Adjust the field strength with the slider or **Left / Right** arrows.
+- Guide all **8 ions** through the winding tube to the collector.
+- Three lost ions cause a field collapse.
+
+After all eight ions are delivered, the Level 1 completion screen appears. Choose **ENTER LEVEL 2** or press **Enter**.
 
 ### Level 2 — The Double Loom
-A three-node challenge with moving tangled warp threads and two competing output chutes. Deliver ten ions and keep the chute totals within two ions. Three lost ions cause a field collapse.
+- Select among three field nodes.
+- Tune polarity and field strength as in Level 1.
+- Click output chute **A** or **B** near the right side of the chamber to route the next ion.
+- Deliver **10 ions** and keep the two chute totals within **2**.
+- Avoid the moving warp threads; three lost ions end the attempt.
 
 ## Controls
 
@@ -29,38 +31,19 @@ A three-node challenge with moving tangled warp threads and two competing output
 | Space | Alternate the four-pole field |
 | Left / Right arrows | Decrease / increase field strength |
 | A / D | Select previous / next quadrupole node |
-| Click a node | Select that node |
-| Click a pole tile | Reverse that pole's charge |
-| Click output chute A or B (Level 2) | Choose where the next ion is routed |
+| Click a node ring | Select that node |
+| Click a pole tile | Reverse one electrode |
 | Field strength slider | Adjust field strength |
-| Pause | Pause / resume the simulation |
+| Click output chute A or B (Level 2) | Choose the destination for the next delivered ion |
+| Pause | Pause / resume |
 | Restart or R | Restart the current level |
-| Level tabs | Open either level |
+| Enter | Start or continue after a briefing |
 
-## Gameplay notes
+## Troubleshooting
+- If the game does not start, click **START LEVEL 1** on the briefing overlay or press **Enter**.
+- If the screen looks stuck, click **RESTART** or press **R**.
+- Use a current version of Chrome, Edge, Firefox or Safari.
+- The game is designed for a laptop/desktop screen; use the full browser window for the control panel.
 
-- The four pole tiles represent the quadrupole's north, east, south and west electrodes.
-- Positive and negative charges are shown with teal and coral accents.
-- Alternating the field reverses every pole and switches the phase.
-- The field strength and selected node affect ion steering near the winding tube.
-- In Level 2, the two output chutes alternate as ions arrive. Keep the totals balanced while avoiding moving warp threads.
-
-## Project structure
-
-```
-Loom-Quadrupole/
-├── index.html
-├── styles.css
-├── js/
-│   └── game.js
-└── README.md
-```
-
-## Technology
-
-- HTML5
-- CSS3
-- JavaScript (vanilla)
-- HTML5 Canvas 2D API
-
-This is a self-contained browser game. It uses no backend, database, external game engine or package installation.
+## Development
+Run locally with `python -m http.server 8000` from the repository folder, then visit `http://localhost:8000`.
