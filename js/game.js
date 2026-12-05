@@ -8,7 +8,7 @@ const path2=[{x:65,y:305},{x:155,y:305},{x:215,y:205},{x:335,y:205},{x:395,y:340
 const nodeDefs=[{x:270,y:230,name:"A / ENTRY"},{x:600,y:350,name:"B / BEND"},{x:790,y:270,name:"C / EXIT"}];
 let level=1,state="title",ions=[],particles=[],threads=[],delivered=0,lost=0,spawned=0,spawnTimer=0,last=0,raf=0,selected=0,phase=0,strength=62,polarity=[1,-1,-1,1],score=0,pausedFrom="playing",chutes=[0,0],outputChoice=0,flash=0;
 const TOTAL=8;
-function reset(l=level,show=true){level=l;state="playing";ions=[];particles=[];threads=[];delivered=0;lost=0;spawned=0;spawnTimer=.5;selected=0;phase=0;strength=62;polarity=[1,-1,-1,1];score=0;chutes=[0,0];outputChoice=0;flash=0;
+function reset(l=level,show=true){level=l;state=show?"ready":"playing";ions=[];particles=[];threads=[];delivered=0;lost=0;spawned=0;spawnTimer=.5;selected=0;phase=0;strength=62;polarity=[1,-1,-1,1];score=0;chutes=[0,0];outputChoice=0;flash=0;
  if(level===2){threads=[{x:285,y:290,w:145,h:18,a:.25,s:1.1},{x:625,y:300,w:170,h:16,a:-.5,s:-.8},{x:780,y:170,w:120,h:14,a:.7,s:1.2}];}
  $("strength").value=62;$("strengthValue").textContent="62%";$("strengthMeter").style.width="62%";
  $("levelName").textContent=level===1?"LEVEL 01 / CALIBRATION CHAMBER":"LEVEL 02 / THE DOUBLE LOOM";
@@ -20,7 +20,7 @@ function reset(l=level,show=true){level=l;state="playing";ions=[];particles=[];t
  updateUI();draw();
 }
 function overlay(eyebrow,title,text,button){$("overlayEyebrow").textContent=eyebrow;$("overlayTitle").textContent=title;$("overlayText").textContent=text;$("startBtn").textContent=button+"  →";$("overlay").classList.remove("hidden");}
-function start(){if(state==="title"||state==="won"||state==="lost"){reset(level,false);}else if(state==="intermission"){reset(2,false);}else if(state==="paused"){state="playing";$("overlay").classList.add("hidden");}last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
+function start(){if(state==="ready"||state==="title"||state==="won"||state==="lost"){state="playing";$("overlay").classList.add("hidden");}else if(state==="intermission"){reset(2,false);}else if(state==="paused"){state="playing";$("overlay").classList.add("hidden");}last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
 function restart(){reset(level,false);last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
 function nextLevel(){reset(2,false);last=performance.now();raf=requestAnimationFrame(loop);}
 function togglePhase(){phase^=1;polarity=polarity.map(v=>-v);flash=.25;updateUI();}
