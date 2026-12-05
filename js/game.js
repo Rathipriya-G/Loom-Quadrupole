@@ -33,7 +33,7 @@ function samplePath(t){const p=pathFor().points;let lengths=[],sum=0;for(let i=0
 function fieldAt(x,y){const n=nodeDefs[selected],dx=x-n.x,dy=y-n.y,a=Math.atan2(dy,dx),electrodes=[-Math.PI/2,0,Math.PI/2,Math.PI];let field=0;for(let i=0;i<4;i++)field+=polarity[i]*Math.cos(a-electrodes[i]);let align=Math.cos(2*(a-phase*Math.PI/2));return (field/4)*align*(strength/100)*1.8;}
 function update(dt){if(state!=="playing")return;spawnTimer-=dt;if(spawnTimer<=0&&spawned<(level===1?TOTAL:10)){addIon();spawnTimer=level===1?1.15:.88;}
  if(level===2)threads.forEach(t=>{t.a+=t.s*dt*.25;t.x+=Math.sin(t.a)*dt*12;});
- for(let i=ions.length-1;i>=0;i--){let ion=ions[i],p=samplePath(ion.t),f=fieldAt(p.x,p.y);let node=nodeDefs[selected],near=Math.exp(-Math.hypot(p.x-node.x,p.y-node.y)/145);let steering=f*near*dt*65;ion.offset+=(steering-ion.offset*.42)*dt*2.5;ion.t+=ion.speed*dt;let pos=samplePath(ion.t);ion.x=pos.x+pos.nx*ion.offset;ion.y=pos.y+pos.ny*ion.offset;
+ for(let i=ions.length-1;i>=0;i--){let ion=ions[i],p=samplePath(ion.t),f=fieldAt(p.x,p.y);let node=nodeDefs[selected],near=Math.exp(-Math.hypot(p.x-node.x,p.y-node.y)/145);let steering=f*near*10;ion.offset+=(steering-ion.offset*.42)*dt*2.5;ion.t+=ion.speed*dt;let pos=samplePath(ion.t);ion.x=pos.x+pos.nx*ion.offset;ion.y=pos.y+pos.ny*ion.offset;
  if(Math.abs(ion.offset)>27){ions.splice(i,1);lost++;burst(ion.x,ion.y,"#e17e79");continue;}
  if(level===2&&threads.some(t=>Math.abs(ion.x-t.x)<t.w*.48&&Math.abs(ion.y-t.y)<t.h+7)){ions.splice(i,1);lost++;burst(ion.x,ion.y,"#e17e79");continue;}
  if(ion.t>=1){ions.splice(i,1);delivered++;if(level===2){chutes[outputChoice]++;}burst(ion.x,ion.y,"#d7ad70");}
