@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171923">
+  <title>Loom Quadrupole — The Ion Weaver</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">✳</span><span>LOOM <b>QUADRUPOLE</b><small>THE ION WEAVER</small></span></a>
+      <div class="top-meta"><span class="status-dot"></span> FIELD SIMULATION ONLINE <span class="build">G1464 · v1.0</span></div>
+    </header>
+    <section class="intro">
+      <div><p class="eyebrow">A PHYSICS PUZZLE IN THE WEAVING LOFTS</p><h1>Weave the <em>invisible.</em></h1><p class="sub">Alternate the four-pole field. Focus drifting ions. Keep the tapestry — and the flow — in balance.</p></div>
+      <div class="level-tabs"><button class="level-tab active" data-level="1">01 <span>CALIBRATION</span></button><button class="level-tab" data-level="2">02 <span>THE LOOM</span></button></div>
+    </section>
+    <section class="game-layout">
+      <div class="stage-wrap">
+        <div class="stage-head"><div><span class="live-pill">● LIVE CHAMBER</span><span id="levelName">LEVEL 01 / CALIBRATION CHAMBER</span></div><span id="stageHint">FOCUS THE ION STREAM</span></div>
+        <div class="canvas-frame"><canvas id="game" width="1000" height="610" aria-label="Loom Quadrupole game area"></canvas><div class="overlay" id="overlay"><div class="overlay-card"><p class="eyebrow" id="overlayEyebrow">THE WEAVING LOFTS</p><h2 id="overlayTitle">The Ion Weaver</h2><p id="overlayText">A quiet current drifts through the loom. Learn to tune the quadrupole and guide every ion home.</p><button id="startBtn" class="primary-btn">START LEVEL 1 <span>→</span></button></div></div></div>
+        <div class="stage-foot"><span>✦ <span id="objective">Guide 8 ions through the winding tube</span></span><span id="stateLabel">READY</span></div>
+      </div>
+      <aside class="control-panel">
+        <div class="panel-section"><div class="panel-title">FIELD CONSOLE <span class="tiny-tag">LIVE</span></div><div class="node-row"><span>ACTIVE NODE</span><div class="node-select"><button id="prevNode" aria-label="Previous node">−</button><b id="nodeName">A / ENTRY</b><button id="nextNode" aria-label="Next node">+</button></div></div><div class="polarity-head"><span>QUADRUPOLE POLARITY</span><span id="phaseLabel">PHASE A</span></div><div class="pole-grid"><button class="pole positive" data-pole="0"><b>+</b><small>NORTH</small></button><button class="pole negative" data-pole="1"><b>−</b><small>EAST</small></button><button class="pole negative" data-pole="2"><b>−</b><small>SOUTH</small></button><button class="pole positive" data-pole="3"><b>+</b><small>WEST</small></button></div><button id="alternateBtn" class="alternate-btn">⇄ &nbsp; ALTERNATE FIELD <kbd>SPACE</kbd></button><div class="strength-row"><label for="strength">FIELD STRENGTH</label><output id="strengthValue">62%</output></div><input id="strength" type="range" min="20" max="100" value="62"><div class="meter"><span id="strengthMeter"></span></div><p class="microcopy">Opposite poles attract. Alternate the field to keep ions centered through each bend.</p></div>
+        <div class="panel-section metrics"><div class="panel-title">THROUGHPUT <span class="tiny-tag">ION COUNT</span></div><div class="metric-grid"><div><strong id="delivered">0</strong><small>DELIVERED</small></div><div><strong id="inFlight">0</strong><small>IN FLIGHT</small></div><div><strong id="lost">0</strong><small>LOST</small></div></div><div id="chutePanel" class="chute-panel hidden"><div class="chute-label">OUTPUT BALANCE</div><div class="balance-track"><span id="balanceA"></span><span id="balanceB"></span></div><div class="balance-legend"><span>● CHUTE A <b id="chuteA">0</b></span><span>● CHUTE B <b id="chuteB">0</b></span></div><p class="microcopy">Keep both chutes within a 2-ion difference.</p></div></div>
+        <div class="panel-actions"><button id="pauseBtn" class="secondary-btn">Ⅱ PAUSE</button><button id="restartBtn" class="secondary-btn">↻ RESTART</button></div>
+        <div class="key-help"><span>KEYBOARD</span><p><kbd>SPACE</kbd> Alternate field <kbd>←</kbd><kbd>→</kbd> Adjust field</p><p><kbd>A</kbd><kbd>D</kbd> Select node <kbd>R</kbd> Restart</p></div>
+      </aside>
+    </section>
+    <footer><span>LOOM QUADRUPOLE <i>·</i> G1464 PHYSICS PUZZLE</span><span>CRAFTED IN THE WEAVING LOFTS <b>✳</b></span></footer>
+  </main>
+  <script src="js/game.js"></script>
+</body>
+</html>
