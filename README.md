@@ -31,6 +31,7 @@ A three-node challenge with moving tangled warp threads and two competing output
 | A / D | Select previous / next quadrupole node |
 | Click a node | Select that node |
 | Click a pole tile | Reverse that pole's charge |
+| Click output chute A or B (Level 2) | Choose where the next ion is routed |
 | Field strength slider | Adjust field strength |
 | Pause | Pause / resume the simulation |
 | Restart or R | Restart the current level |
